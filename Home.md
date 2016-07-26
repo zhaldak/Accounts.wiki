@@ -42,14 +42,35 @@
  5. В качестве модулей подключаем к проекту `Web` и `Hibernate`. Для этого в настройках проекта
     `File-->Project Structure...` (`Ctrl+Alt+Shift+S`) во вкладке Modules жмем слева сверху на "+". При
     добавлении `Hibernate` справа сверху жмём на "+" и добавляем `hibernate.cfg.xml`. При добавлении `Web`
-    оставляем всё без изменений.
+    оставляем всё без изменений. _**Пункты 6-12 можно пропустить, так как иерархия файлов и основные настройки в xml уже выполнены. Требуется только обратить внимание на пункт 8.**_
  6. В папочке `src/main/java` создаём пакеты `ru.dao`, `ru.frontend`, `ru.backend`.
  7. Далее займёмся создание объектов из базы. Слева снизу открываем вкладку `Persistence`. ПКМ по
     названию проекта. Выбираем `Generate Persistence Mapping-->By Database Schema`. Выбираем
     установленное ранее подключение к БД. Обязательно проверяем, чтобы `Package` был `ru.dao`,
-    `suffix` - `Entity`. Выбраны "prefer primitive types", "Show default relationship",
-    "Add Session Factory", "Generate Column Properties","Generate JPA Annotations(Java5)". Выбираем
+    `suffix` - `Entity`. Выбраны `prefer primitive types`, `Show default relationship`,
+    `Add Session Factory`, `Generate Column Properties`,`Generate JPA Annotations(Java5)`. Выбираем
     все таблицы и жмём `OK`.
- 8. Редактируем файл `hibernate.cfg.xml`. Добавляем диалект `MySQL`, имя пользователя и пароль
-    пользователя, под которым будет работать `hibernate`. (см. `hibernate.cfg.xml`)
-...
+ 8. Редактируем файл `hibernate.cfg.xml`. Добавляем _диалект `MySQL`_, _имя пользователя_ и _пароль пользователя_, под которым будет работать `hibernate`. (см. `hibernate.cfg.xml`)
+ 9. Правим сгенерированные классы. (см. в конце пункта)
+    - В классы с `PK` в `@Column` добавляем `insertable = false, updatable = false`;
+    - В классы `Date-`, `Int-`, `Lists-`, `StrTableEntity` в связи в графе `@JoinColumn` добавляем `nullable = false, insertable = false, updatable = false`.
+    - В классах `UsersEntity` и `QuestionsEntity` пытаемся получить
+
+      ![Hibernate AUTO_INCREMENT](https://pp.vk.me/c630720/v630720647/43623/dZgY_U1E2p8.jpg)
+
+      Таким образом настраивается `AUTO_INCREMENT` для полей, на которых он задан в БД.
+ 10. Добавим скаченные Maven'ом зависимости. Настройка проекта (`Ctrl+Alt+Shift+S`), `Artifacts`. Добавляем все доступные.
+ 11. Распределяем классы по пакетам. (см. иерархию)
+ 12. Проверяем в наличии `web.xml` тэг `welcome-list`.
+ 13. Настройка запуска. `Run-->Edit configurations...` Слева сверху жмём "+". Выбираем
+     `Tomcat Server-->Local`. Помимо настроек добавляем во вкладке `Deployment`, нажав на "+" справа,
+     артефакты.
+ 14. Готово.
+
+# Иерархия файлов
+
+![File tree](https://pp.vk.me/c630720/v630720647/43633/YuuLK2rchjo.jpg)
+
+# Остальное
+
+Остальное описание проекта в файле `ReadMe.txt`
